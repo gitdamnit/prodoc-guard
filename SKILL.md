@@ -22,6 +22,16 @@ it once at `.agents/skills/prodoc-guard/` (or your client's own skills directory
 and it works the same everywhere; per-client details are in `docs/COMPATIBILITY.md`.
 
 
+## Shared projects with ProDoc Memory
+
+Use the same authorized private GitHub repository and canonical project directory for both products. No duplicate project records or sync daemon. Memory owns conversational facts, requirements and decisions; Guard owns engineering evidence and observed Git metadata. Preserve unknown sections, fetch current revisions before edits, reconcile conflicts, allocate decision IDs from the latest log, and verify authorized remote writes by reading back.
+
+For nested projects explicitly select the canonical document directory, e.g. `prodoc validate --repo /path/to/prodoc-memory/projects/project-pentagram`, and use the same `--repo` for status and check. Git metadata describes the containing worktree. Do not initialize the storage root merely to work on a nested project.
+
+**Known limitation:** source inspection on 2026-12-15 found that the decision-history check reads the root DECISION_LOG.md and HEAD:DECISION_LOG.md rather than the selected nested project. Full nested history integrity is not verified until corrected and regression-tested. Structural validation is not proof of full interoperability.
+
+See the [shared-project interoperability specification](https://github.com/gitdamnit/prodoc-memory-skill/blob/main/references/prodoc-guard-interop.md).
+
 ## The one rule
 
 Never claim a state the repository cannot prove. "Implemented", "tested",
